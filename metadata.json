@@ -1,0 +1,6 @@
+{
+  "name": "CineBudget Studio",
+  "description": "Professional screenwriting software with active real-time scene budgeting, character dialogue recognition, and location equipment projections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,163 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile containing PII isolated to the owning authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified account email address.",
+          "minLength": 3,
+          "maxLength": 320
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Optional screenwriter or producer display name.",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "ScreenplayProject": {
+      "title": "ScreenplayProject",
+      "description": "A screenplay draft and its associated real-time production budgeting overrides, cast profiles, and equipment configurations.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Project document ID matching path variable.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the user who owns this screenplay project.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Screenplay title.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "author": {
+          "type": "string",
+          "description": "Screenwriter credit.",
+          "minLength": 0,
+          "maxLength": 150
+        },
+        "genre": {
+          "type": "string",
+          "description": "Project genre or format.",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "targetBudget": {
+          "type": "number",
+          "description": "Target production budget in USD."
+        },
+        "productionLocation": {
+          "type": "string",
+          "description": "Planned filming hub or tax incentive zone.",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "scriptText": {
+          "type": "string",
+          "description": "Full screenplay plain-text formatted body.",
+          "minLength": 0,
+          "maxLength": 500000
+        },
+        "tierId": {
+          "type": "string",
+          "enum": ["micro", "low", "indie", "studio", "custom"],
+          "description": "Selected production budget tier identifier."
+        },
+        "customTierConfig": {
+          "type": "object",
+          "description": "Optional user-defined budget tier rate assumptions when tierId is custom."
+        },
+        "sceneOverrides": {
+          "type": "object",
+          "description": "Map of persistent sceneId to manual location, permit, or adjustment overrides."
+        },
+        "customCastProfiles": {
+          "type": "object",
+          "description": "Map of character name to custom actor assignment, tier, and day rate overrides."
+        },
+        "customEquipmentPackages": {
+          "type": "array",
+          "description": "List of configured equipment package definitions for the project."
+        },
+        "disabledSceneEquipment": {
+          "type": "object",
+          "description": "Map of sceneId to list of disabled equipment package IDs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when project was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when project was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "author",
+        "genre",
+        "targetBudget",
+        "productionLocation",
+        "scriptText",
+        "tierId",
+        "sceneOverrides",
+        "customCastProfiles",
+        "customEquipmentPackages",
+        "disabledSceneEquipment",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private authenticated user profile documents isolated strictly to their owner."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": {
+        "$ref": "#/entities/ScreenplayProject"
+      },
+      "description": "User-owned screenplay and budget projects stored as a subcollection under the owner's user document."
+    }
+  }
+}
